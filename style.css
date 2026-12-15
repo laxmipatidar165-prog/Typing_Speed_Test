@@ -21,7 +21,7 @@ body {
   padding: 0 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 h1 { text-align: center; }
@@ -84,3 +84,14 @@ h1 { text-align: center; }
 
 .label { color: var(--muted); }
 .value { font-size: 36px; color: var(--accent); }
+
+
+
+.correct { color: #a6e3a1; }
+
+.incorrect {
+  color: #f38ba8;
+  background: rgba(243, 139, 168, 0.2);
+}
+
+.current { box-shadow: -2px 0 0 var(--accent); }

@@ -2,7 +2,23 @@ const textBox = document.querySelector('.text-box');
 const input = document.querySelector('.typing-input');
 const timerEl = document.querySelector('.timer');
 const modeButtons = document.querySelectorAll('.mode');
-const passage = 'the quick brown fox jumps over the lazy dog';
+const words = [
+  'time', 'people', 'water', 'light', 'world', 'house', 'night', 'music',
+  'green', 'river', 'dream', 'stone', 'cloud', 'brave', 'quick', 'happy',
+  'train', 'smile', 'books', 'ocean', 'paper', 'chair', 'story', 'plant',
+  'bridge', 'garden', 'winter', 'window', 'planet', 'silver', 'market',
+  'coffee', 'forest', 'travel', 'simple', 'bright', 'thunder', 'journey',
+  'machine', 'picture'
+];
+
+let passage = '';
+function generatePassage(count = 50){
+    const picked = [];
+    for(let i = 0 ;i<count;i++){
+        picked.push(words[Math.floor(Math.random()*words.length)]);
+    }
+    return picked.join(' ');
+}
 let selectedTime = 30;
 let timeLeft = selectedTime;
 let timerId = null;
@@ -54,6 +70,7 @@ function startTimer(){
     timerEl.textContent = timeLeft;
     input.value = '';
     input.disabled = false;
+    passage = generatePassage();
     renderPassage();
     input.focus();
  }

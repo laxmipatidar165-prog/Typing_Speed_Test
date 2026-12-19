@@ -96,3 +96,9 @@ h1 { text-align: center; }
 }
 
 .current { box-shadow: -2px 0 0 var(--accent); }
+.mistakes {
+  text-align: center;
+  color: var(--muted);
+}
+
+#mistakes { color: var(--accent); }

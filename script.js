@@ -4,6 +4,8 @@ const timerEl = document.querySelector('.timer');
 const modeButtons = document.querySelectorAll('.mode');
 const wpmEl = document.querySelector('#wpm');
 const accuracyEl = document.querySelector('#accuracy');
+const mistakesEl = document.querySelector('#mistakes');
+let mistakes = {};
 let totalTyped = 0;
 let correctTyped = 0;
 let previousLength = 0;
@@ -79,6 +81,7 @@ function showResults() {
     const accuracy = totalTyped>0?Math.round((correctTyped/totalTyped)*100):0;
     wpmEl.textContent = wpm;
     accuracyEl.textContent =accuracy + '%';
+    showMistakes();
 }
 document.addEventListener('keydown',(e)=>{
     if(e.key ==='Tab'){
@@ -93,6 +96,8 @@ document.addEventListener('keydown',(e)=>{
     previousLength = 0;
     wpmEl.textContent = 0;
     accuracyEl.textContent = '0%';
+    mistakes = {};
+    mistakesEl.TextContent = 'none';
     timerId = null;
     testStarted = false;
     timeLeft = selectedTime;
@@ -103,6 +108,14 @@ document.addEventListener('keydown',(e)=>{
     renderPassage();
     input.focus();
  }
+ function showMistakes() {
+    const top = Object.entries(mistakes).sort((a,b)=> b[1]-a[1]).slice(0,5);
+    if(top.length ===0){
+        mistakesEl.textContent = 'None,perfect!!';
+        return ;
+    }
+    mistakesEl.textContent = top.map(([key,count])=> (key === ' '?'space':key)+'('+count+')').join(', ');
+ }
 input.addEventListener('input',()=>{
     if(!testStarted){
         startTimer();
@@ -110,10 +123,13 @@ input.addEventListener('input',()=>{
     if(input.value.length>passage.length){
         input.value = input.value.slice(0,passage.length);
     }
-     if (input.value.length > previousLength) {
     const i = input.value.length - 1;
+     if (input.value.length > previousLength) {
     totalTyped++;
     if (input.value[i] === passage[i]) correctTyped++;
+     }else{
+        const expected = passage[i];
+        mistakes[expected]  = (mistakes[expected]||0)+1;
      }
     previousLength = input.value.length;
     updateHighlight();

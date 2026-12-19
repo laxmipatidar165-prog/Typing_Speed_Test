@@ -79,11 +79,13 @@ function showResults() {
     const accuracy = totalTyped>0?Math.round((correctTyped/totalTyped)*100):0;
     wpmEl.textContent = wpm;
     accuracyEl.textContent =accuracy + '%';
-
-
-
-
 }
+document.addEventListener('keydown',(e)=>{
+    if(e.key ==='Tab'){
+        e.preventDefault();
+        resetTest();
+    }
+})
  function resetTest() {
     clearInterval(timerId);
     totalTyped = 0;

@@ -2,6 +2,11 @@ const textBox = document.querySelector('.text-box');
 const input = document.querySelector('.typing-input');
 const timerEl = document.querySelector('.timer');
 const modeButtons = document.querySelectorAll('.mode');
+const wpmEl = document.querySelector('#wpm');
+const accuracyEl = document.querySelector('#accuracy');
+let totalTyped = 0;
+let correctTyped = 0;
+let previousLength = 0;
 const words = [
   'time', 'people', 'water', 'light', 'world', 'house', 'night', 'music',
   'green', 'river', 'dream', 'stone', 'cloud', 'brave', 'quick', 'happy',
@@ -61,9 +66,31 @@ function startTimer(){
     clearInterval(timerId);
     timerId = null;
     input.disabled = true;
+    showResults();
  }
+function showResults() {
+    const secondsUsed = Math.max(selectedTime-timeLeft,1);
+    const minutes = secondsUsed/60;
+    let correctChars = 0;
+    for(let i =0;i<input.value.length;i++){
+        if(input.value[i]===passage[i]) correctChars++;
+    };
+    const wpm = Math.round((correctChars/5)/minutes); //it is assumed that each word has 5 characters 
+    const accuracy = totalTyped>0?Math.round((correctTyped/totalTyped)*100):0;
+    wpmEl.textContent = wpm;
+    accuracyEl.textContent =accuracy + '%';
+
+
+
+
+}
  function resetTest() {
     clearInterval(timerId);
+    totalTyped = 0;
+    correctTyped = 0;
+    previousLength = 0;
+    wpmEl.textContent = 0;
+    accuracyEl.textContent = '0%';
     timerId = null;
     testStarted = false;
     timeLeft = selectedTime;
@@ -81,7 +108,16 @@ input.addEventListener('input',()=>{
     if(input.value.length>passage.length){
         input.value = input.value.slice(0,passage.length);
     }
+     if (input.value.length > previousLength) {
+    const i = input.value.length - 1;
+    totalTyped++;
+    if (input.value[i] === passage[i]) correctTyped++;
+     }
+    previousLength = input.value.length;
     updateHighlight();
+    if (input.value.length === passage.length) {
+     endTest();
+      }
 });
 
 modeButtons.forEach((button)=> {

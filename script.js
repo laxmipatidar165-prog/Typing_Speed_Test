@@ -5,6 +5,10 @@ const modeButtons = document.querySelectorAll('.mode');
 const wpmEl = document.querySelector('#wpm');
 const accuracyEl = document.querySelector('#accuracy');
 const mistakesEl = document.querySelector('#mistakes');
+const historyList = document.querySelector('#history-list');
+const bestEl = document.querySelector('#best');
+const clearBtn = document.querySelector('#clear-history');
+
 let mistakes = {};
 let totalTyped = 0;
 let correctTyped = 0;
@@ -81,6 +85,15 @@ function showResults() {
     const accuracy = totalTyped>0?Math.round((correctTyped/totalTyped)*100):0;
     wpmEl.textContent = wpm;
     accuracyEl.textContent =accuracy + '%';
+    if(totalTyped>0){
+        saveResult({
+            wpm:wpm,
+            accuracy:accuracy,
+            mode:selectedTime,
+            date: new Date().toLocaleDateString()
+        });
+        renderHistory();
+    }
     showMistakes();
 }
 document.addEventListener('keydown',(e)=>{
@@ -97,7 +110,7 @@ document.addEventListener('keydown',(e)=>{
     wpmEl.textContent = 0;
     accuracyEl.textContent = '0%';
     mistakes = {};
-    mistakesEl.TextContent = 'none';
+    mistakesEl.textContent = 'none';
     timerId = null;
     testStarted = false;
     timeLeft = selectedTime;
@@ -126,11 +139,13 @@ input.addEventListener('input',()=>{
     const i = input.value.length - 1;
      if (input.value.length > previousLength) {
     totalTyped++;
-    if (input.value[i] === passage[i]) correctTyped++;
+    if (input.value[i] === passage[i]){
+         correctTyped++;
      }else{
         const expected = passage[i];
         mistakes[expected]  = (mistakes[expected]||0)+1;
      }
+    }
     previousLength = input.value.length;
     updateHighlight();
     if (input.value.length === passage.length) {
@@ -146,4 +161,41 @@ modeButtons.forEach((button)=> {
     resetTest();
     });
 });
+function loadHistory() {
+    try {
+        return JSON.parse(localStorage.getItem('typingHistory'))||[];
+    } catch {
+        return [];
+    }
+}
+function saveResult(result) {
+    const history = loadHistory();
+    history.unshift(result);
+    localStorage.setItem('typingHistory',JSON.stringify(history.slice(0,20)));
+}
+function renderHistory() {
+    const history = loadHistory();
+    historyList.innerHTML = '';
+    if(history.length ===0) {
+        bestEl.textContent = '-';
+        const li = document.createElement('li');
+        li.textContent = 'No tests yet. Finish one to see it here!';
+        historyList.appendChild(li);
+        return;
+    }
+    bestEl.textContent = Math.max(...history.map((r)=> r.wpm));
+    history.slice(0,5).forEach((r)=>{
+        const li = document.createElement('li');
+        li.textContent = r.date + ' | '+ r.mode + 's | ' +r.wpm+ ' WPM | '+ r.accuracy+'%';
+        historyList.appendChild(li);
+    });
+}
+clearBtn.addEventListener('click',()=>{
+    localStorage.removeItem('typingHistory');
+    renderHistory();
+});
+
+
 resetTest();
+renderHistory();
+

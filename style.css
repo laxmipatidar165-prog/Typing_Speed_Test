@@ -1,0 +1,133 @@
+:root {
+  --bg: #1e1e2e;
+  --panel: #313244;
+  --text: #cdd6f4;
+  --muted: #6c7086;
+  --accent: #f9e2af;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+}
+
+.container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 { text-align: center; }
+
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timer {
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.modes { display: flex; gap: 8px; }
+
+.mode {
+  background: var(--panel);
+  color: var(--muted);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mode.active { color: var(--accent); }
+
+.text-box {
+  background: var(--panel);
+  padding: 24px;
+  border-radius: 8px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.typing-input {
+  padding: 12px;
+  font-size: 18px;
+  font-family: inherit;
+  background: var(--panel);
+  color: var(--text);
+  border: 2px solid var(--muted);
+  border-radius: 8px;
+}
+
+.results {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label { color: var(--muted); }
+.value { font-size: 36px; color: var(--accent); }
+
+
+
+.correct { color: #a6e3a1; }
+
+.incorrect {
+  color: #f38ba8;
+  background: rgba(243, 139, 168, 0.2);
+}
+
+.current { box-shadow: -2px 0 0 var(--accent); }
+.mistakes {
+  text-align: center;
+  color: var(--muted);
+}
+
+#mistakes { color: var(--accent); }
+.history {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.history h2 { margin-top: 0; }
+
+.best { color: var(--accent); }
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+}
+
+#clear-history {
+  background-color: #1e1e2e;
+  color: rgb(226, 220, 220);
+  border: 1px solid var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}

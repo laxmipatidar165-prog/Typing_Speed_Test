@@ -102,3 +102,32 @@ h1 { text-align: center; }
 }
 
 #mistakes { color: var(--accent); }
+.history {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.history h2 { margin-top: 0; }
+
+.best { color: var(--accent); }
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+}
+
+#clear-history {
+  background-color: #1e1e2e;
+  color: rgb(226, 220, 220);
+  border: 1px solid var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
